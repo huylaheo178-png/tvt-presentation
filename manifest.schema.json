@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "app", "version", "url", "size", "sha256", "files", "signature"],
+  "properties": {
+    "schema": {"const": 1},
+    "app": {"const": "HoiNghi"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,4})(\\.(0|[1-9][0-9]{0,4})){1,2}$"},
+    "url": {
+      "type": "string",
+      "description": "Must exactly match the configured repository, tag v{version} and HoiNghi-v{version}.zip. HTTP only in explicit source development mode.",
+      "pattern": "^(https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}|http://127\\.0\\.0\\.1:[1-9][0-9]{0,4})/releases/download/v([0-9.]+)/HoiNghi-v\\2\\.zip$"
+    },
+    "size": {"type": "integer", "minimum": 1, "maximum": 138416256},
+    "sha256": {"$ref": "#/$defs/hash"},
+    "files": {
+      "type": "object", "additionalProperties": false,
+      "required": ["HoiNghi.exe", "MO TRINH CHIEU.html", "version.json"],
+      "properties": {
+        "HoiNghi.exe": {"$ref": "#/$defs/file", "properties": {"size": {"maximum": 134217728}}},
+        "MO TRINH CHIEU.html": {"$ref": "#/$defs/file", "properties": {"size": {"maximum": 4194304}}},
+        "version.json": {"$ref": "#/$defs/file", "properties": {"size": {"maximum": 128}}}
+      }
+    },
+    "signature": {"type": "string", "pattern": "^[A-Za-z0-9+/]{512}$"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "file": {
+      "type": "object", "additionalProperties": false, "required": ["size", "sha256"],
+      "properties": {"size": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/hash"}}
+    }
+  }
+}
